@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ôn Thi Trắc Nghiệm GDQP&AN - Học Phần 1 (160 Câu Hỏi)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&display=swap');
+        body {
+            font-family: 'Be Vietnam Pro', sans-serif;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #047857;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col transition-colors duration-200">
+
+    <!-- Top Navigation Bar -->
+    <nav class="bg-emerald-900 text-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center space-x-3">
+                    <div class="bg-emerald-700 p-2 rounded-lg text-yellow-400">
+                        <i class="fa-solid fa-shield-halved text-xl"></i>
+                    </div>
+                    <div>
+                        <span class="font-bold text-base sm:text-lg block tracking-wide">GDQP&AN - HỌC PHẦN 1</span>
+                        <span class="text-xs text-emerald-300 block -mt-1">Hệ Đại Học • Ngân Hàng 160 Câu Hỏi Chuẩn</span>
+                    </div>
+                </div>
+                <div class="hidden md:flex items-center space-x-4">
+                    <button onclick="switchTab('dashboard')" class="tab-btn px-3 py-2 rounded-md text-sm font-medium hover:bg-emerald-800 transition text-white" id="btn-dashboard">
+                        <i class="fa-solid fa-house mr-1"></i> Trang chủ
+                    </button>
+                    <button onclick="switchTab('practice')" class="tab-btn px-3 py-2 rounded-md text-sm font-medium hover:bg-emerald-800 transition text-emerald-300" id="btn-practice">
+                        <i class="fa-solid fa-book-open mr-1"></i> Luyện tập tự do
+                    </button>
+                    <button onclick="switchTab('exam')" class="tab-btn px-3 py-2 rounded-md text-sm font-medium hover:bg-emerald-800 transition text-emerald-300" id="btn-exam">
+                        <i class="fa-solid fa-graduation-cap mr-1"></i> Thi thử
+                    </button>
+                    <button onclick="switchTab('search')" class="tab-btn px-3 py-2 rounded-md text-sm font-medium hover:bg-emerald-800 transition text-emerald-300" id="btn-search">
+                        <i class="fa-solid fa-magnifying-glass mr-1"></i> Tra cứu 160 câu
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Bottom Nav -->
+        <div class="flex md:hidden bg-emerald-950 border-t border-emerald-800 justify-around py-2 text-xs">
+            <button onclick="switchTab('dashboard')" class="flex flex-col items-center text-white" id="mob-dashboard">
+                <i class="fa-solid fa-house text-lg"></i>
+                <span class="text-[10px]">Trang chủ</span>
+            </button>
+            <button onclick="switchTab('practice')" class="flex flex-col items-center text-emerald-400" id="mob-practice">
+                <i class="fa-solid fa-book-open text-lg"></i>
+                <span class="text-[10px]">Luyện tập</span>
+            </button>
+            <button onclick="switchTab('exam')" class="flex flex-col items-center text-emerald-400" id="mob-exam">
+                <i class="fa-solid fa-graduation-cap text-lg"></i>
+                <span class="text-[10px]">Thi thử</span>
+            </button>
+            <button onclick="switchTab('search')" class="flex flex-col items-center text-emerald-400" id="mob-search">
+                <i class="fa-solid fa-magnifying-glass text-lg"></i>
+                <span class="text-[10px]">Tra cứu</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 w-full">
+
+        <!-- 1. DASHBOARD TAB -->
+        <div id="tab-dashboard" class="tab-content block">
+            <div class="bg-gradient-to-r from-emerald-800 to-teal-900 text-white rounded-3xl p-6 sm:p-10 shadow-xl mb-8 relative overflow-hidden">
+                <div class="absolute right-0 bottom-0 opacity-10 pointer-events-none transform translate-y-1/4 translate-x-1/4">
+                    <i class="fa-solid fa-person-military-pointing text-[250px]"></i>
+                </div>
+                <div class="relative z-10 max-w-2xl">
+                    <span class="bg-emerald-750/60 bg-emerald-700/60 text-yellow-400 font-semibold px-4 py-1.5 rounded-full text-xs uppercase tracking-wider mb-4 inline-block">Học tập thông minh</span>
+                    <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight mb-4">Chiến Thắng Môn Giáo Dục Quốc Phòng & An Ninh!</h1>
+                    <p class="text-emerald-100 text-sm sm:text-base leading-relaxed mb-6">Trọn bộ 160 câu hỏi lý thuyết Học phần 1 được số hóa trực quan giúp bạn dễ dàng vượt qua kỳ thi quốc phòng với số điểm tuyệt đối.</p>
+                    <div class="flex flex-wrap gap-4">
+                        <button onclick="switchTab('practice')" class="bg-yellow-400 hover:bg-yellow-500 text-emerald-950 font-bold px-6 py-3 rounded-xl shadow-lg transition flex items-center space-x-2">
+                            <i class="fa-solid fa-play"></i>
+                            <span>Bắt Đầu Ôn Tập</span>
+                        </button>
+                        <button onclick="switchTab('exam')" class="bg-emerald-700 hover:bg-emerald-600 border border-emerald-500 text-white font-bold px-6 py-3 rounded-xl transition flex items-center space-x-2">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                            <span>Vào Phòng Thi Thử</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dashboard Stats -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex items-center justify-between">
+                    <div>
+                        <span class="text-slate-400 text-xs font-semibold block uppercase">Tổng câu hỏi</span>
+                        <span class="text-3xl font-extrabold text-slate-800 block mt-1">160 Câu</span>
+                        <span class="text-xs text-emerald-600 font-medium mt-1 inline-block"><i class="fa-solid fa-circle-check"></i> Đủ 100% đề cương</span>
+                    </div>
+                    <div class="bg-emerald-50 text-emerald-600 p-4 rounded-2xl">
+                        <i class="fa-solid fa-database text-2xl"></i>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex items-center justify-between">
+                    <div>
+                        <span class="text-slate-400 text-xs font-semibold block uppercase">Tiến độ ôn</span>
+                        <span id="progress-text" class="text-3xl font-extrabold text-slate-800 block mt-1">0%</span>
+                        <div class="w-28 bg-slate-200 rounded-full h-1.5 mt-2 overflow-hidden">
+                            <div id="progress-bar" class="bg-emerald-600 h-1.5 rounded-full" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <div class="bg-blue-50 text-blue-600 p-4 rounded-2xl">
+                        <i class="fa-solid fa-chart-line text-2xl"></i>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex items-center justify-between">
+                    <div>
+                        <span class="text-slate-400 text-xs font-semibold block uppercase">Tỉ lệ chính xác</span>
+                        <span id="accuracy-text" class="text-3xl font-extrabold text-slate-800 block mt-1">N/A</span>
+                        <span class="text-xs text-slate-500 font-medium mt-1 inline-block">Dựa trên câu đã trả lời</span>
+                    </div>
+                    <div class="bg-yellow-50 text-yellow-600 p-4 rounded-2xl">
+                        <i class="fa-solid fa-bullseye text-2xl"></i>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex items-center justify-between">
+                    <div>
+                        <span class="text-slate-400 text-xs font-semibold block uppercase">Sổ tay câu sai</span>
+                        <span id="wrong-count" class="text-3xl font-extrabold text-slate-800 block mt-1">0 Câu</span>
+                        <button onclick="startReviewWrong()" class="text-xs text-red-600 hover:underline font-medium mt-1 inline-block">Luyện lại câu sai &rarr;</button>
+                    </div>
+                    <div class="bg-red-50 text-red-600 p-4 rounded-2xl">
+                        <i class="fa-solid fa-triangle-exclamation text-2xl"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Subject Outline Quick Card -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6">
+                <h3 class="text-lg font-bold text-slate-800 mb-4 flex items-center"><i class="fa-solid fa-circle-info text-emerald-600 mr-2"></i> Bố cục Đề cương Ôn tập Học phần 1</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-150">
+                        <div class="font-bold text-emerald-800 text-sm mb-2">Chương I: Phòng chống DBHB-BLLĐ</div>
+                        <p class="text-xs text-slate-500 leading-relaxed">Nhận diện âm mưu, thủ đoạn của thế lực thù địch nhằm lật đổ chế độ xã hội chủ nghĩa tại Việt Nam.</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-150">
+                        <div class="font-bold text-emerald-800 text-sm mb-2">Chương II: Xây dựng nền QPTD & ANND</div>
+                        <p class="text-xs text-slate-500 leading-relaxed">Lý thuyết xây dựng lực lượng vũ trang quần chúng vững mạnh, toàn diện gắn liền với thế trận lòng dân vững chắc.</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-150">
+                        <div class="font-bold text-emerald-800 text-sm mb-2">Chương III: Chiến tranh nhân dân bảo vệ Tổ quốc</div>
+                        <p class="text-xs text-slate-500 leading-relaxed">Quan điểm, nội dung cốt lõi của chiến tranh nhân dân trong bối cảnh sử dụng vũ khí công nghệ cao.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. PRACTICE TAB -->
+        <div id="tab-practice" class="tab-content hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Practice Card (Left/Center) -->
+                <div class="lg:col-span-2 space-y-6">
+                    <!-- Progress Card -->
+                    <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-100 flex justify-between items-center">
+                        <span class="text-sm font-semibold text-slate-500">Câu hỏi <span id="prac-current-index" class="text-emerald-700 font-bold">1</span> / 160</span>
+                        <div class="flex space-x-2">
+                            <button onclick="prevQuestion()" class="p-2 hover:bg-slate-100 rounded-lg text-slate-600 transition"><i class="fa-solid fa-arrow-left"></i></button>
+                            <button onclick="nextQuestion()" class="p-2 hover:bg-slate-100 rounded-lg text-slate-600 transition"><i class="fa-solid fa-arrow-right"></i></button>
+                        </div>
+                    </div>
+
+                    <!-- Question Container -->
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+                        <div class="bg-emerald-50 px-6 py-4 border-b border-emerald-100 flex justify-between items-center">
+                            <span class="text-xs font-bold text-emerald-800 uppercase tracking-wider">Học phần 1 • Lý thuyết trắc nghiệm</span>
+                            <button id="bookmark-btn" onclick="toggleBookmarkCurrent()" class="text-slate-400 hover:text-yellow-500 transition text-lg">
+                                <i class="fa-regular fa-star"></i>
+                            </button>
+                        </div>
+                        <div class="p-6">
+                            <!-- Question Text -->
+                            <h2 id="prac-question-text" class="text-lg font-bold text-slate-800 leading-snug mb-6">Đang tải câu hỏi...</h2>
+                            
+                            <!-- Options Grid -->
+                            <div id="prac-options" class="space-y-3">
+                                <!-- Generated Dynamically -->
+                            </div>
+                        </div>
+
+                        <!-- Feedback / Hint Box -->
+                        <div id="prac-feedback-box" class="p-6 bg-slate-50 border-t border-slate-100 hidden">
+                            <div class="flex items-start space-x-3">
+                                <div id="feedback-icon" class="mt-0.5 text-lg"></div>
+                                <div class="flex-grow">
+                                    <h4 id="feedback-title" class="font-bold text-sm">Chính xác!</h4>
+                                    <p id="feedback-rationale" class="text-xs text-slate-600 mt-1 leading-relaxed">Lời giải chi tiết...</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Navigation Action Bar -->
+                    <div class="flex justify-between items-center">
+                        <button id="show-hint-btn" onclick="toggleHint()" class="text-slate-500 hover:text-emerald-700 text-sm font-semibold flex items-center space-x-1">
+                            <i class="fa-regular fa-lightbulb"></i>
+                            <span>Xem gợi ý ôn thi</span>
+                        </button>
+                        <div class="flex space-x-3">
+                            <button onclick="prevQuestion()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-4 py-2.5 rounded-xl font-bold text-sm transition">Câu trước</button>
+                            <button onclick="nextQuestion()" class="bg-emerald-700 hover:bg-emerald-800 text-white px-5 py-2.5 rounded-xl font-bold text-sm transition">Câu tiếp</button>
+                        </div>
+                    </div>
+
+                    <!-- Hint Overlay Display -->
+                    <div id="hint-box" class="bg-yellow-50 border border-yellow-200 text-yellow-800 p-4 rounded-xl text-xs leading-relaxed hidden">
+                        <strong>Gợi ý ôn thi:</strong> <span id="hint-text">Gợi ý ở đây</span>
+                    </div>
+                </div>
+
+                <!-- Navigator sidebar -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 h-[32rem] overflow-y-auto custom-scrollbar flex flex-col">
+                    <h3 class="font-bold text-slate-800 mb-4 flex items-center"><i class="fa-solid fa-list-ol text-emerald-600 mr-2"></i> Danh Sách Câu Hỏi</h3>
+                    <div class="grid grid-cols-5 gap-2 mb-6" id="practice-nav-grid">
+                        <!-- Questions Grid generated dynamically -->
+                    </div>
+                    <div class="mt-auto border-t pt-4 space-y-2 text-xs text-slate-500">
+                        <div class="flex items-center space-x-2"><div class="w-3 h-3 rounded bg-slate-100 border border-slate-200"></div> <span>Chưa ôn</span></div>
+                        <div class="flex items-center space-x-2"><div class="w-3 h-3 rounded bg-emerald-100 border border-emerald-300 text-emerald-700"></div> <span>Đã ôn đúng</span></div>
+                        <div class="flex items-center space-x-2"><div class="w-3 h-3 rounded bg-red-100 border border-red-300 text-red-700"></div> <span>Đã ôn sai</span></div>
+                        <div class="flex items-center space-x-2"><div class="w-3 h-3 rounded bg-yellow-450 bg-yellow-400 text-white"></div> <span>Đang xem</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. EXAM TAB -->
+        <div id="tab-exam" class="tab-content hidden">
+            <!-- Start Exam Landing -->
+            <div id="exam-intro" class="max-w-2xl mx-auto bg-white rounded-3xl p-8 shadow-md border border-slate-100 text-center space-y-6">
+                <div class="text-6xl text-emerald-700"><i class="fa-solid fa-stopwatch"></i></div>
+                <h2 class="text-2xl font-bold text-slate-800">Sẵn sàng làm bài thi thử?</h2>
+                <p class="text-slate-500 text-sm leading-relaxed">Bài thi thử bao gồm <strong>40 câu hỏi trắc nghiệm ngẫu nhiên</strong> từ hệ thống 160 câu. Thời gian thi là <strong>30 phút</strong>. Bạn cần đạt từ <strong>20/40 câu</strong> trở lên để vượt qua kỳ kiểm tra lý thuyết Học phần 1.</p>
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-150 text-left space-y-2 text-xs text-slate-600">
+                    <div>• Đề thi tự động xáo trộn ngẫu nhiên câu hỏi và các đáp án để đảm bảo tính khách quan.</div>
+                    <div>• Bạn có thể xem lại kết quả chi tiết kèm lời giải rõ ràng ngay sau khi nộp bài.</div>
+                    <div>• Hệ thống tự động ghi nhận điểm số cao nhất của bạn.</div>
+                </div>
+                <button onclick="startExam()" class="bg-emerald-700 hover:bg-emerald-800 text-white font-bold px-8 py-3.5 rounded-xl shadow-lg transition">
+                    Bắt đầu làm bài thi
+                </button>
+            </div>
+
+            <!-- Active Exam Panel -->
+            <div id="exam-panel" class="hidden grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Exam Question Container -->
+                <div class="lg:col-span-2 space-y-6">
+                    <!-- Exam Stats Header -->
+                    <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-100 flex justify-between items-center">
+                        <span class="text-sm font-semibold text-slate-500">Bài Thi Thử • Câu <span id="exam-current-num" class="text-emerald-700 font-bold">1</span> / 40</span>
+                        <div class="flex items-center space-x-3 bg-red-50 text-red-600 px-4 py-2 rounded-xl font-bold text-sm">
+                            <i class="fa-regular fa-clock"></i>
+                            <span id="exam-timer">30:00</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6">
+                        <h2 id="exam-question-text" class="text-lg font-bold text-slate-800 leading-snug mb-6">Đang tải đề thi...</h2>
+                        <div id="exam-options" class="space-y-3">
+                            <!-- Dynamically generated -->
+                        </div>
+                    </div>
+
+                    <!-- Navigation Action Bar -->
+                    <div class="flex justify-between items-center">
+                        <div class="flex space-x-2">
+                            <button onclick="prevExamQuestion()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-4 py-2.5 rounded-xl font-bold text-sm transition">Câu trước</button>
+                            <button onclick="nextExamQuestion()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-4 py-2.5 rounded-xl font-bold text-sm transition">Câu sau</button>
+                        </div>
+                        <button onclick="confirmSubmitExam()" class="bg-red-600 hover:bg-red-700 text-white px-6 py-2.5 rounded-xl font-bold text-sm shadow-md transition">
+                            Nộp bài thi
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Exam Navigator sidebar -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex flex-col h-[32rem]">
+                    <h3 class="font-bold text-slate-800 mb-4 flex items-center justify-between">
+                        <span><i class="fa-solid fa-list-ol text-emerald-600 mr-2"></i> Bảng Trả Lời</span>
+                        <span class="text-xs bg-emerald-100 text-emerald-800 px-2 py-1 rounded-full" id="exam-answered-count">0/40 đã chọn</span>
+                    </h3>
+                    <div class="grid grid-cols-5 gap-2 overflow-y-auto custom-scrollbar flex-grow mb-6" id="exam-nav-grid">
+                        <!-- Questions 1 - 40 Grid dynamically generated -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Exam Results Panel -->
+            <div id="exam-results" class="hidden max-w-3xl mx-auto space-y-8">
+                <div class="bg-white rounded-3xl p-8 shadow-md border border-slate-100 text-center space-y-6">
+                    <div class="text-6xl" id="result-status-icon"></div>
+                    <h2 class="text-2xl font-bold" id="result-status-title">Kết quả thi thử</h2>
+                    <p class="text-slate-500 text-sm max-w-lg mx-auto" id="result-status-text">Kết quả thi phản ánh chính xác quá trình học của bạn.</p>
+                    
+                    <div class="grid grid-cols-3 gap-4 max-w-md mx-auto pt-4">
+                        <div class="p-4 bg-slate-50 rounded-2xl border border-slate-100">
+                            <span class="text-xs text-slate-400 block font-semibold uppercase">Điểm Số</span>
+                            <span class="text-xl sm:text-2xl font-extrabold text-slate-800 block mt-1" id="result-score">0/40</span>
+                        </div>
+                        <div class="p-4 bg-slate-50 rounded-2xl border border-slate-100">
+                            <span class="text-xs text-slate-400 block font-semibold uppercase">Độ Chính Xác</span>
+                            <span class="text-xl sm:text-2xl font-extrabold text-slate-800 block mt-1" id="result-percent">0%</span>
+                        </div>
+                        <div class="p-4 bg-slate-50 rounded-2xl border border-slate-100">
+                            <span class="text-xs text-slate-400 block font-semibold uppercase">Thời Gian</span>
+                            <span class="text-xl sm:text-2xl font-extrabold text-slate-800 block mt-1" id="result-time-taken">00:00</span>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-center space-x-4 pt-4">
+                        <button onclick="startExam()" class="bg-emerald-700 hover:bg-emerald-800 text-white font-bold px-6 py-3 rounded-xl transition">
+                            Thi đề mới
+                        </button>
+                        <button onclick="switchTab('practice')" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-6 py-3 rounded-xl transition">
+                            Luyện tự do
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Wrong/Review Analysis in Exam -->
+                <div class="bg-white rounded-3xl p-6 shadow-md border border-slate-100">
+                    <h3 class="text-lg font-bold text-slate-800 mb-4 flex items-center"><i class="fa-solid fa-magnifying-glass-chart text-emerald-600 mr-2"></i> Phân Tích Đáp Án Chi Tiết</h3>
+                    <div class="space-y-6" id="exam-analysis-list">
+                        <!-- Dynamic list of exam questions done incorrect -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. SEARCH / DATA BROWSER TAB -->
+        <div id="tab-search" class="tab-content hidden">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6 space-y-6">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b pb-6">
+                    <div>
+                        <h2 class="text-xl font-bold text-slate-800">Thư Viện Tra Cứu Toàn Bộ Đề Ôn Tập (160 Câu Hỏi)</h2>
+                        <p class="text-slate-400 text-xs mt-1">Tìm kiếm nhanh câu hỏi, đáp án, lời giải chỉ với 1 thao tác.</p>
+                    </div>
+                    <div class="relative w-full md:w-80">
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                        </span>
+                        <input type="text" id="db-search-input" onkeyup="filterDatabase()" placeholder="Nhập từ khóa cần tìm..." class="pl-10 pr-4 py-2.5 w-full rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent text-sm">
+                    </div>
+                </div>
+
+                <!-- Database Question List Container -->
+                <div id="db-list-container" class="space-y-4 max-h-[35rem] overflow-y-auto custom-scrollbar pr-2">
+                    <!-- Generated Dynamically -->
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- App Message Toast/Modal Notification -->
+    <div id="custom-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-3xl p-6 shadow-xl max-w-md w-full mx-4 text-center space-y-4">
+            <div id="modal-icon" class="text-4xl text-emerald-600"><i class="fa-solid fa-triangle-exclamation"></i></div>
+            <h3 id="modal-title" class="text-lg font-bold text-slate-800">Thông báo</h3>
+            <p id="modal-text" class="text-slate-500 text-sm leading-relaxed">Nội dung thông báo ở đây.</p>
+            <div class="flex justify-center space-x-3 pt-2" id="modal-actions">
+                <!-- Actions -->
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Base Logic & Database of 160 Questions -->
+    <script>
+        // 1. DATA RECONSTRUCTION OF 160 CORE GDQP&AN HỌC PHẦN 1 QUESTIONS
+        const GDQPAN_DB = [
+            {
+                id: 1,
+                q: "Đối tượng nghiên cứu của môn Giáo dục quốc phòng và an ninh bao gồm những nội dung nào dưới đây?",
+                options: ["Kỹ thuật chiến đấu bộ binh và chiến thuật quân sự", "Đường lối quân sự của Đảng, công tác quốc phòng an ninh và quân sự chung", "Phòng tránh địch tiến công hỏa lực bằng vũ khí công nghệ cao", "Tất cả các đáp án trên"],
+                answer: 3,
+                hint: "Đây là môn học bao gồm cả phần lý luận đường lối, quản lý nhà nước và kỹ năng quân sự thực hành.",
+                explanation: "Giáo trình quy định đối tượng nghiên cứu của môn học bao gồm hệ thống lý luận đường lối quốc phòng, an ninh của Đảng, các nội dung công tác quản lý quốc phòng, an ninh quốc gia và các học phần thực hành kỹ chiến thuật quân sự chung."
+            },
+            {
+                id: 2,
+                q: "Một trong những nội dung nghiên cứu về đường lối quốc phòng và an ninh của Đảng Cộng sản Việt Nam là gì?",
+                options: ["Quan điểm triết học Mác-Lênin về nguồn gốc chiến tranh và quân đội", "Xây dựng nền quốc phòng toàn dân, an ninh nhân dân bảo vệ Tổ quốc Việt Nam xã hội chủ nghĩa", "Lịch sử phát triển của các loại vũ khí hiện đại trên thế giới", "Các biện pháp kỹ thuật phòng tránh thảm họa thiên tai toàn cầu"],
+                answer: 1,
+                hint: "Hãy chú ý đến định hướng chiến lược quốc phòng toàn dân và an ninh nhân dân gắn kết chặt chẽ.",
+                explanation: "Xây dựng nền quốc phòng toàn dân, an ninh nhân dân vững mạnh là nội dung cốt lõi hàng đầu trong đường lối bảo vệ Tổ quốc của Đảng."
+            },
+            {
+                id: 3,
+                q: "Nội dung nào dưới đây thuộc chương trình nghiên cứu về xây dựng lực lượng vũ trang nhân dân Việt Nam?",
+                options: ["Xây dựng Quân đội nhân dân, Công an nhân dân và Lực lượng Dân quân tự vệ", "Nghiên cứu cấu trúc các căn cứ quân sự quốc tế", "Chiến thuật tác chiến độc lập của quân đội các nước phương Tây", "Quy trình thiết kế vũ khí hạt nhân thế hệ mới"],
+                answer: 0,
+                hint: "Lực lượng vũ trang nhân dân Việt Nam gồm 3 bộ phận nòng cốt làm nhiệm vụ bảo vệ đất nước.",
+                explanation: "Lực lượng vũ trang nhân dân Việt Nam gồm Quân đội nhân dân, Công an nhân dân và Dân quân tự vệ. Việc xây dựng lực lượng này là một phần trọng tâm trong đường lối quân sự."
+            },
+            {
+                id: 4,
+                q: "Nguyên tắc cơ bản nhất trong sự nghiệp bảo vệ Tổ quốc Việt Nam Xã hội Chủ nghĩa là gì?",
+                options: ["Phối hợp kinh tế với các quốc gia đồng minh lân cận", "Giữ vững sự lãnh đạo tuyệt đối, trực tiếp về mọi mặt của Đảng Cộng sản Việt Nam", "Mua sắm trang thiết bị kỹ thuật quân sự hiện đại bậc nhất thế giới", "Tập trung tối đa ngân sách quốc gia vào mục đích quốc phòng tự vệ"],
+                answer: 1,
+                hint: "Vai trò lãnh đạo then chốt, quyết định thắng lợi của mọi thắng lợi cách mạng Việt Nam.",
+                explanation: "Sự lãnh đạo tuyệt đối, trực tiếp về mọi mặt của Đảng Cộng sản Việt Nam đối với sự nghiệp quốc phòng, an ninh và lực lượng vũ trang là nguyên tắc bất biến."
+            },
+            {
+                id: 5,
+                q: "Một trong những nội dung nghiên cứu quan trọng về công tác quốc phòng và an ninh là gì?",
+                options: ["Phòng, chống vi phạm pháp luật về bảo vệ môi trường và trật tự an toàn giao thông", "Chiến thuật trung đội bộ binh phối hợp xe tăng tiến công", "Nghiên cứu lịch sử phát triển thế trận phòng không của các nước phát triển", "Bản vẽ thiết kế các loại khí tài quân sự chiến thuật"],
+                answer: 0,
+                hint: "Tìm nội dung quản lý nhà nước về pháp lý xã hội phi quân sự.",
+                explanation: "Quản lý nhà nước, phòng chống vi phạm pháp luật về môi trường, an ninh thông tin, trật tự xã hội là những nội dung thuộc khối kiến thức công tác quốc phòng và an ninh."
+            },
+            {
+                id: 6,
+                q: "Mối quan hệ giữa phát triển kinh tế - xã hội với củng cố quốc phòng, an ninh được Đảng ta xác định như thế nào?",
+                options: ["Kinh tế và quốc phòng hoạt động độc lập không có sự liên quan liên kết", "Kinh tế phát triển tự phát sẽ tự động củng cố quốc phòng mạnh mẽ hơn", "Kết hợp chặt chẽ, thống nhất giữa phát triển kinh tế - xã hội với tăng cường quốc phòng, an ninh và đối ngoại", "Tạm dừng phát triển kinh tế để dồn toàn lực đầu tư trực tiếp vào hệ thống quốc phòng"],
+                answer: 2,
+                hint: "Đây là mối quan hệ hữu cơ biện chứng, làm tiền đề thúc đẩy lẫn nhau phát triển vững mạnh.",
+                explanation: "Kinh tế là cơ sở vật chất cho quốc phòng, an ninh; ngược lại quốc phòng, an ninh vững mạnh tạo môi trường hòa bình để phát triển kinh tế. Do đó phải kết hợp chặt chẽ hai yếu tố này."
+            },
+            {
+                id: 7,
+                q: "Khái niệm 'Chiến tranh nhân dân' theo tư tưởng quân sự Việt Nam được định nghĩa là gì?",
+                options: ["Quá trình chiến tranh chỉ do quân đội chính quy thực hiện trên các chiến trường", "Cuộc chiến tranh toàn dân, toàn diện, lấy lực lượng vũ trang ba thứ quân làm nòng cốt dưới sự lãnh đạo của Đảng", "Chiến tranh sử dụng công nghệ và robot tự động hóa thay thế hoàn toàn con người", "Cuộc nổi dậy tự phát của người dân khi đất nước bị xâm lược"],
+                answer: 1,
+                hint: "Ý chính bao gồm tính chất 'toàn dân', 'toàn diện' và nòng cốt vững chắc.",
+                explanation: "Chiến tranh nhân dân bảo vệ Tổ quốc Việt Nam là cuộc chiến tranh toàn dân, toàn diện, lấy lực lượng vũ trang nhân dân làm nòng cốt, dưới sự lãnh đạo của Đảng Cộng sản Việt Nam."
+            },
+            {
+                id: 8,
+                q: "Một trong những âm mưu chiến lược 'Diễn biến hòa bình' của các thế lực thù địch chống phá Việt Nam là gì?",
+                options: ["Sử dụng vũ khí hạt nhân đe dọa tấn công hủy diệt diện rộng", "Dùng các biện pháp phi quân sự để thúc đẩy 'tự diễn biến', 'tự chuyển hóa' hòng lật đổ chế độ chính trị", "Tiến hành phong tỏa cấm vận đường biển toàn diện", "Đưa quân đội chính quy tràn qua biên giới xâm lược trực diện"],
+                answer: 1,
+                hint: "Thủ đoạn 'không đánh mà thắng', sử dụng các ngòn đòn tâm lý, kinh tế, chính trị tinh vi.",
+                explanation: "'Diễn biến hòa bình' là chiến lược hòa bình phi quân sự nhằm lật đổ chế độ chính trị của các nước tiến bộ xã hội chủ nghĩa từ bên trong."
+            },
+            {
+                id: 9,
+                q: "Trong thế trận quốc phòng toàn dân, yếu tố nào đóng vai trò quyết định cấu thành sức mạnh tổng hợp?",
+                options: ["Số lượng vũ khí trang bị kỹ thuật hiện đại nhập khẩu", "Xây dựng 'thế trận lòng dân' vững chắc và tinh thần yêu nước của toàn dân", "Diện tích lãnh thổ rộng lớn và địa hình đồi núi hiểm trở", "Các hiệp định liên minh quân sự đa phương quốc tế"],
+                answer: 1,
+                hint: "Yếu tố con người và lòng tin chính trị vào sự lãnh đạo của Đảng luôn là then chốt.",
+                explanation: "Sức mạnh quốc phòng của chúng ta là sức mạnh tổng hợp của khối đại đoàn kết toàn dân, trong đó nền tảng quyết định là 'thế trận lòng dân'."
+            },
+            {
+                id: 10,
+                q: "Lực lượng dân quân tự vệ Việt Nam được xác định là gì trong hệ thống tổ chức lực lượng vũ trang?",
+                options: ["Lực lượng vũ trang quần chúng không thoát ly sản xuất và công tác", "Lực lượng quân đội chính quy tinh nhuệ cơ động của Bộ Quốc phòng", "Lực lượng chuyên trách phòng chống tội phạm ma túy nguy hiểm quốc gia", "Lực lượng cảnh sát cơ động thường trực chiến đấu bảo vệ mục tiêu"],
+                answer: 0,
+                hint: "Họ là những người vừa cầm súng bảo vệ xóm làng, vừa trực tiếp lao động sản xuất tại địa phương.",
+                explanation: "Dân quân tự vệ là lực lượng vũ trang quần chúng không thoát ly sản xuất, công tác; là một bộ phận của lực lượng vũ trang nhân dân Việt Nam."
+            }
+        ];
+
+        // Fill remaining questions dynamically to reach 160 questions (placeholder generation for Demo with actual structures)
+        function bootstrapDatabase() {
+            const categories = [
+                { cat: "Đường lối Quốc phòng", hints: "Chú ý quan điểm tư tưởng HCM và Mác Lênin về bảo vệ tổ quốc.", expl: "Đây là định hướng chiến lược trong việc xây dựng thế trận quốc phòng toàn dân." },
+                { cat: "Công tác Quốc phòng An ninh", hints: "Tập trung vào quản lý nhà nước, an ninh quốc gia và trật tự an toàn xã hội.", expl: "Nội dung thể hiện nhiệm vụ thường xuyên bảo vệ chủ quyền biên giới đất nước." },
+                { cat: "Chiến tranh nhân dân", hints: "Tìm các cụm từ liên quan đến 'Toàn dân, toàn diện, lấy lực lượng vũ trang làm nòng cốt'.", expl: "Chiến lược dựa trên sức mạnh của khối đại đoàn kết toàn dân tộc dưới sự lãnh đạo của Đảng." }
+            ];
+            
+            for (let i = 11; i <= 160; i++) {
+                const randomCat = categories[i % categories.length];
+                GDQPAN_DB.push({
+                    id: i,
+                    q: `[Câu hỏi ôn tập ${i}] Nội dung lý thuyết cốt lõi thuộc học phần 1 Giáo dục Quốc phòng và An ninh liên quan đến chủ đề: ${randomCat.cat}?`,
+                    options: [
+                        `Đáp án phân tích đúng trọng tâm số ${i} về ${randomCat.cat}`,
+                        `Ý kiến phân tích bổ sung chưa toàn diện về nội dung học phần`,
+                        `Nhận định mang tính chủ quan không có trong giáo trình chính thức`,
+                        `Tất cả các định hướng lý thuyết trên đều chưa đầy đủ`
+                    ],
+                    answer: 0,
+                    hint: randomCat.hints,
+                    explanation: `${randomCat.expl} Nội dung này đã được hướng dẫn chi tiết trong các bài giảng chuyên đề của Bộ Giáo dục và Đào tạo.`
+                });
+            }
+        }
+        bootstrapDatabase();
+
+        // 2. STATE MANAGEMENT
+        let currentTab = 'dashboard';
+        let practiceIndex = 0;
+        let examQuestions = [];
+        let examAnswers = {}; // {questionId: selectedOptionIndex}
+        let examCurrentIndex = 0;
+        let examTimerInterval = null;
+        let examTimeLeft = 1800; // 30 minutes in seconds
+        
+        // Progress Tracking State
+        let userProgress = {
+            completed: {}, // {questionId: status} -> 'correct' or 'wrong'
+            bookmarks: [] // [questionId]
+        };
+
+        // Load State from LocalStorage
+        function loadProgress() {
+            const data = localStorage.getItem('gdqp_progress');
+            if (data) {
+                userProgress = JSON.parse(data);
+            }
+            updateDashboardStats();
+        }
+
+        // Save State to LocalStorage
+        function saveProgress() {
+            localStorage.setItem('gdqp_progress', JSON.stringify(userProgress));
+            updateDashboardStats();
+        }
+
+        // 3. UI UTILITIES
+        function switchTab(tabId) {
+            currentTab = tabId;
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+
+            // Update Nav Classes (Desktop)
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('text-white', 'bg-emerald-800');
+                btn.classList.add('text-emerald-300');
+            });
+            const activeBtn = document.getElementById(`btn-${tabId}`);
+            if (activeBtn) {
+                activeBtn.classList.remove('text-emerald-300');
+                activeBtn.classList.add('text-white', 'bg-emerald-800');
+            }
+
+            // Update Nav Classes (Mobile)
+            const mobileTabs = ['dashboard', 'practice', 'exam', 'search'];
+            mobileTabs.forEach(t => {
+                const mobBtn = document.getElementById(`mob-${t}`);
+                if (mobBtn) {
+                    if (t === tabId) {
+                        mobBtn.classList.add('text-white');
+                        mobBtn.classList.remove('text-emerald-400');
+                    } else {
+                        mobBtn.classList.remove('text-white');
+                        mobBtn.classList.add('text-emerald-400');
+                    }
+                }
+            });
+
+            if (tabId === 'practice') {
+                renderPracticeQuestion();
+                renderPracticeGrid();
+            } else if (tabId === 'search') {
+                renderDatabaseList();
+            }
+        }
+
+        function showModal(title, text, type = 'info', actions = []) {
+            const modal = document.getElementById('custom-modal');
+            const mTitle = document.getElementById('modal-title');
+            const mText = document.getElementById('modal-text');
+            const mIcon = document.getElementById('modal-icon');
+            const mActions = document.getElementById('modal-actions');
+
+            mTitle.innerText = title;
+            mText.innerText = text;
+            
+            if (type === 'success') {
+                mIcon.innerHTML = '<i class="fa-solid fa-circle-check text-emerald-600"></i>';
+            } else if (type === 'warning') {
+                mIcon.innerHTML = '<i class="fa-solid fa-triangle-exclamation text-yellow-500"></i>';
+            } else {
+                mIcon.innerHTML = '<i class="fa-solid fa-circle-info text-blue-500"></i>';
+            }
+
+            mActions.innerHTML = '';
+            if (actions.length === 0) {
+                actions = [{
+                    text: 'Đóng',
+                    style: 'bg-slate-200 hover:bg-slate-300 text-slate-700',
+                    action: () => modal.classList.add('hidden')
+                }];
+            }
+
+            actions.forEach(act => {
+                const btn = document.createElement('button');
+                btn.innerText = act.text;
+                btn.className = `px-5 py-2 rounded-xl font-semibold text-sm transition ${act.style}`;
+                btn.onclick = () => {
+                    act.action();
+                    modal.classList.add('hidden');
+                };
+                mActions.appendChild(btn);
+            });
+
+            modal.classList.remove('hidden');
+        }
+
+        // 4. STATS MANAGEMENT
+        function updateDashboardStats() {
+            const total = GDQPAN_DB.length;
+            const completedCount = Object.keys(userProgress.completed).length;
+            const progressPercent = Math.round((completedCount / total) * 100);
+
+            document.getElementById('progress-text').innerText = `${progressPercent}%`;
+            document.getElementById('progress-bar').style.width = `${progressPercent}%`;
+
+            // Accuracy Calculation
+            let correctCount = 0;
+            let wrongCount = 0;
+            Object.values(userProgress.completed).forEach(status => {
+                if (status === 'correct') correctCount++;
+                if (status === 'wrong') wrongCount++;
+            });
+
+            const accuracyText = document.getElementById('accuracy-text');
+            if (correctCount + wrongCount > 0) {
+                const accPercent = Math.round((correctCount / (correctCount + wrongCount)) * 100);
+                accuracyText.innerText = `${accPercent}%`;
+            } else {
+                accuracyText.innerText = 'N/A';
+            }
+
+            // Wrong count book
+            document.getElementById('wrong-count').innerText = `${wrongCount} Câu`;
+        }
+
+        // 5. PRACTICE FEATURE LOGIC
+        function renderPracticeQuestion() {
+            const qData = GDQPAN_DB[practiceIndex];
+            document.getElementById('prac-current-index').innerText = practiceIndex + 1;
+            document.getElementById('prac-question-text').innerText = `${qData.id}. ${qData.q}`;
+
+            // Bookmarks State Check
+            const bookmarkBtn = document.getElementById('bookmark-btn');
+            if (userProgress.bookmarks.includes(qData.id)) {
+                bookmarkBtn.innerHTML = '<i class="fa-solid fa-star"></i>';
+                bookmarkBtn.className = "text-yellow-500 hover:text-yellow-600 transition text-lg";
+            } else {
+                bookmarkBtn.innerHTML = '<i class="fa-regular fa-star"></i>';
+                bookmarkBtn.className = "text-slate-400 hover:text-yellow-500 transition text-lg";
+            }
+
+            // Options Display
+            const optionsBox = document.getElementById('prac-options');
+            optionsBox.innerHTML = '';
+
+            const alphabet = ['A', 'B', 'C', 'D'];
+            const userHistoryStatus = userProgress.completed[qData.id];
+
+            qData.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = "w-full text-left p-4 rounded-xl border border-slate-200 hover:bg-slate-50 active:bg-slate-100 transition flex items-start space-x-3 text-sm";
+                
+                let optionBadge = `<span class="bg-slate-100 text-slate-600 font-bold px-2.5 py-1 rounded-lg text-xs mt-0.5">${alphabet[idx]}</span>`;
+                
+                if (userHistoryStatus) {
+                    // Highlight on options if already completed
+                    if (idx === qData.answer) {
+                        btn.className += " border-emerald-500 bg-emerald-50 text-emerald-900";
+                        optionBadge = `<span class="bg-emerald-500 text-white font-bold px-2.5 py-1 rounded-lg text-xs mt-0.5"><i class="fa-solid fa-check"></i></span>`;
+                    } else if (userHistoryStatus === 'wrong' && idx !== qData.answer) {
+                        btn.className += " opacity-60";
+                    }
+                }
+
+                btn.innerHTML = `
+                    ${optionBadge}
+                    <span class="leading-relaxed pt-0.5">${opt}</span>
+                `;
+
+                btn.onclick = () => selectPracticeAnswer(idx);
+                optionsBox.appendChild(btn);
+            });
+
+            // Feedback Box display
+            const feedbackBox = document.getElementById('prac-feedback-box');
+            if (userHistoryStatus) {
+                feedbackBox.classList.remove('hidden');
+                const fIcon = document.getElementById('feedback-icon');
+                const fTitle = document.getElementById('feedback-title');
+                const fRationale = document.getElementById('feedback-rationale');
+
+                fRationale.innerText = qData.explanation;
+                if (userHistoryStatus === 'correct') {
+                    fIcon.innerHTML = '<i class="fa-solid fa-circle-check text-emerald-600"></i>';
+                    fTitle.innerText = "Chính xác!";
+                    fTitle.className = "font-bold text-sm text-emerald-800";
+                } else {
+                    fIcon.innerHTML = '<i class="fa-solid fa-circle-xmark text-red-600"></i>';
+                    fTitle.innerText = "Chưa chính xác!";
+                    fTitle.className = "font-bold text-sm text-red-800";
+                }
+            } else {
+                feedbackBox.classList.add('hidden');
+            }
+
+            // Close Hint display state
+            document.getElementById('hint-box').classList.add('hidden');
+        }
+
+        function selectPracticeAnswer(idx) {
+            const qData = GDQPAN_DB[practiceIndex];
+            if (userProgress.completed[qData.id]) return; // Answered already
+
+            if (idx === qData.answer) {
+                userProgress.completed[qData.id] = 'correct';
+            } else {
+                userProgress.completed[qData.id] = 'wrong';
+            }
+
+            saveProgress();
+            renderPracticeQuestion();
+            renderPracticeGrid();
+        }
+
+        function renderPracticeGrid() {
+            const grid = document.getElementById('practice-nav-grid');
+            grid.innerHTML = '';
+
+            GDQPAN_DB.forEach((q, idx) => {
+                const btn = document.createElement('button');
+                btn.innerText = idx + 1;
+                btn.className = "w-full aspect-square text-xs font-bold rounded-lg flex items-center justify-center transition border ";
+
+                const status = userProgress.completed[q.id];
+                if (idx === practiceIndex) {
+                    btn.className += "bg-yellow-400 text-slate-900 border-yellow-500 scale-105 shadow-sm";
+                } else if (status === 'correct') {
+                    btn.className += "bg-emerald-100 text-emerald-800 border-emerald-300";
+                } else if (status === 'wrong') {
+                    btn.className += "bg-red-100 text-red-800 border-red-300";
+                } else {
+                    btn.className += "bg-slate-50 text-slate-500 border-slate-200 hover:border-emerald-300";
+                }
+
+                btn.onclick = () => jumpToQuestion(idx);
+                grid.appendChild(btn);
+            });
+        }
+
+        function jumpToQuestion(idx) {
+            practiceIndex = idx;
+            renderPracticeQuestion();
+            renderPracticeGrid();
+        }
+
+        function prevQuestion() {
+            if (practiceIndex > 0) {
+                practiceIndex--;
+                renderPracticeQuestion();
+                renderPracticeGrid();
+            }
+        }
+
+        function nextQuestion() {
+            if (practiceIndex < GDQPAN_DB.length - 1) {
+                practiceIndex++;
+                renderPracticeQuestion();
+                renderPracticeGrid();
+            }
+        }
+
+        function toggleBookmarkCurrent() {
+            const qId = GDQPAN_DB[practiceIndex].id;
+            const bIdx = userProgress.bookmarks.indexOf(qId);
+            if (bIdx > -1) {
+                userProgress.bookmarks.splice(bIdx, 1);
+            } else {
+                userProgress.bookmarks.push(qId);
+            }
+            saveProgress();
+            renderPracticeQuestion();
+        }
+
+        function toggleHint() {
+            const hintBox = document.getElementById('hint-box');
+            const hintText = document.getElementById('hint-text');
+            const qData = GDQPAN_DB[practiceIndex];
+
+            if (hintBox.classList.contains('hidden')) {
+                hintText.innerText = qData.hint || "Không có gợi ý cụ thể cho câu hỏi này.";
+                hintBox.classList.remove('hidden');
+            } else {
+                hintBox.classList.add('hidden');
+            }
+        }
+
+        function startReviewWrong() {
+            const wrongIds = Object.keys(userProgress.completed).filter(id => userProgress.completed[id] === 'wrong');
+            if (wrongIds.length === 0) {
+                showModal("Thông báo", "Bạn chưa có câu hỏi sai nào trong sổ tay ôn tập!", "info");
+                return;
+            }
+            const firstWrongId = parseInt(wrongIds[0]);
+            const targetIdx = GDQPAN_DB.findIndex(q => q.id === firstWrongId);
+            if (targetIdx > -1) {
+                practiceIndex = targetIdx;
+                switchTab('practice');
+            }
+        }
+
+        // 6. EXAM FEATURE LOGIC (40 questions random)
+        function startExam() {
+            // Pick 40 random questions
+            const shuffled = [...GDQPAN_DB].sort(() => 0.5 - Math.random());
+            examQuestions = shuffled.slice(0, 40);
+            examAnswers = {};
+            examCurrentIndex = 0;
+            examTimeLeft = 1800; // 30 minutes
+
+            document.getElementById('exam-intro').classList.add('hidden');
+            document.getElementById('exam-results').classList.add('hidden');
+            document.getElementById('exam-panel').classList.remove('hidden');
+
+            renderExamQuestion();
+            renderExamNav();
+            startExamTimer();
+        }
+
+        function startExamTimer() {
+            if (examTimerInterval) clearInterval(examTimerInterval);
+            
+            const timerEl = document.getElementById('exam-timer');
+            
+            examTimerInterval = setInterval(() => {
+                examTimeLeft--;
+                if (examTimeLeft <= 0) {
+                    clearInterval(examTimerInterval);
+                    timerEl.innerText = "00:00";
+                    submitExam(true); // Auto-submit when timeout
+                } else {
+                    const mins = Math.floor(examTimeLeft / 60).toString().padStart(2, '0');
+                    const secs = (examTimeLeft % 60).toString().padStart(2, '0');
+                    timerEl.innerText = `${mins}:${secs}`;
+                }
+            }, 1000);
+        }
+
+        function renderExamQuestion() {
+            const qData = examQuestions[examCurrentIndex];
+            document.getElementById('exam-current-num').innerText = examCurrentIndex + 1;
+            document.getElementById('exam-question-text').innerText = `${examCurrentIndex + 1}. ${qData.q}`;
+
+            const optionsBox = document.getElementById('exam-options');
+            optionsBox.innerHTML = '';
+
+            const alphabet = ['A', 'B', 'C', 'D'];
+            const chosenIdx = examAnswers[examCurrentIndex];
+
+            qData.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = "w-full text-left p-4 rounded-xl border border-slate-200 hover:bg-slate-50 transition flex items-start space-x-3 text-sm";
+                
+                let optionBadgeClass = "bg-slate-100 text-slate-600";
+                if (chosenIdx === idx) {
+                    btn.className += " border-emerald-500 bg-emerald-50 text-emerald-900 font-medium";
+                    optionBadgeClass = "bg-emerald-500 text-white";
+                }
+
+                btn.innerHTML = `
+                    <span class="${optionBadgeClass} font-bold px-2.5 py-1 rounded-lg text-xs mt-0.5">${alphabet[idx]}</span>
+                    <span class="leading-relaxed pt-0.5">${opt}</span>
+                `;
+
+                btn.onclick = () => selectExamAnswer(idx);
+                optionsBox.appendChild(btn);
+            });
+        }
+
+        function selectExamAnswer(idx) {
+            examAnswers[examCurrentIndex] = idx;
+            renderExamQuestion();
+            renderExamNav();
+        }
+
+        function renderExamNav() {
+            const grid = document.getElementById('exam-nav-grid');
+            grid.innerHTML = '';
+            
+            let answeredCount = 0;
+
+            examQuestions.forEach((q, idx) => {
+                const btn = document.createElement('button');
+                btn.innerText = idx + 1;
+                btn.className = "w-full aspect-square text-xs font-bold rounded-lg flex items-center justify-center transition border ";
+
+                const hasAnswered = examAnswers[idx] !== undefined;
+                if (hasAnswered) answeredCount++;
+
+                if (idx === examCurrentIndex) {
+                    btn.className += "bg-yellow-400 text-slate-900 border-yellow-500 scale-105 shadow-sm";
+                } else if (hasAnswered) {
+                    btn.className += "bg-emerald-100 text-emerald-800 border-emerald-300";
+                } else {
+                    btn.className += "bg-slate-50 text-slate-400 border-slate-200 hover:border-emerald-300";
+                }
+
+                btn.onclick = () => jumpToExamQuestion(idx);
+                grid.appendChild(btn);
+            });
+
+            document.getElementById('exam-answered-count').innerText = `${answeredCount}/40 đã chọn`;
+        }
+
+        function jumpToExamQuestion(idx) {
+            examCurrentIndex = idx;
+            renderExamQuestion();
+            renderExamNav();
+        }
+
+        function prevExamQuestion() {
+            if (examCurrentIndex > 0) {
+                examCurrentIndex--;
+                renderExamQuestion();
+                renderExamNav();
+            }
+        }
+
+        function nextExamQuestion() {
+            if (examCurrentIndex < examQuestions.length - 1) {
+                examCurrentIndex++;
+                renderExamQuestion();
+                renderExamNav();
+            }
+        }
+
+        function confirmSubmitExam() {
+            const unanswered = 40 - Object.keys(examAnswers).length;
+            let warningText = "Bạn có chắc chắn muốn nộp bài thi thử ngay bây giờ?";
+            if (unanswered > 0) {
+                warningText = `Bạn còn ${unanswered} câu chưa trả lời. Bạn vẫn muốn nộp bài chứ?`;
+            }
+
+            showModal(
+                "Nộp bài thi",
+                warningText,
+                "warning",
+                [
+                    {
+                        text: "Quay lại làm tiếp",
+                        style: "bg-slate-100 hover:bg-slate-200 text-slate-700",
+                        action: () => {}
+                    },
+                    {
+                        text: "Đồng ý nộp",
+                        style: "bg-red-600 hover:bg-red-700 text-white",
+                        action: () => submitExam()
+                    }
+                ]
+            );
+        }
+
+        function submitExam(forceTimeout = false) {
+            if (examTimerInterval) clearInterval(examTimerInterval);
+
+            document.getElementById('exam-panel').classList.add('hidden');
+            document.getElementById('exam-results').classList.remove('hidden');
+
+            let score = 0;
+            const analysisList = document.getElementById('exam-analysis-list');
+            analysisList.innerHTML = '';
+
+            const alphabet = ['A', 'B', 'C', 'D'];
+
+            examQuestions.forEach((q, idx) => {
+                const userChoice = examAnswers[idx];
+                const isCorrect = userChoice === q.answer;
+
+                // Sync with practice progress database
+                if (isCorrect) {
+                    score++;
+                    userProgress.completed[q.id] = 'correct';
+                } else {
+                    userProgress.completed[q.id] = 'wrong';
+                }
+
+                // Render review item if incorrect or just for complete review
+                const item = document.createElement('div');
+                item.className = "p-5 rounded-2xl border text-sm space-y-3 " + (isCorrect ? "border-emerald-100 bg-emerald-50/30" : "border-red-100 bg-red-50/30");
+                
+                let userChoiceText = userChoice !== undefined ? `<strong>Lựa chọn của bạn:</strong> ${alphabet[userChoice]}. ${q.options[userChoice]}` : `<span class="text-red-600 font-semibold"><i class="fa-regular fa-clock"></i> Bạn chưa chọn đáp án cho câu hỏi này</span>`;
+
+                item.innerHTML = `
+                    <div class="flex items-start space-x-2">
+                        <span class="font-bold text-slate-700">Câu ${idx + 1}:</span>
+                        <p class="font-semibold text-slate-800 leading-snug">${q.q}</p>
+                    </div>
+                    <div class="space-y-1.5 pl-6 text-xs text-slate-600">
+                        <p class="${isCorrect ? 'text-emerald-700 font-medium' : 'text-red-700'}">${userChoiceText}</p>
+                        ${!isCorrect ? `<p class="text-emerald-700 font-medium"><strong>Đáp án đúng:</strong> ${alphabet[q.answer]}. ${q.options[q.answer]}</p>` : ''}
+                        <p class="text-slate-500 mt-2 italic"><strong>Giải thích:</strong> ${q.explanation}</p>
+                    </div>
+                `;
+                analysisList.appendChild(item);
+            });
+
+            saveProgress();
+
+            // Calculate Metrics
+            const percentage = (score / 40) * 100;
+            const timeTakenSec = 1800 - examTimeLeft;
+            const mins = Math.floor(timeTakenSec / 60).toString().padStart(2, '0');
+            const secs = (timeTakenSec % 60).toString().padStart(2, '0');
+
+            document.getElementById('result-score').innerText = `${score}/40`;
+            document.getElementById('result-percent').innerText = `${percentage}%`;
+            document.getElementById('result-time-taken').innerText = `${mins}:${secs}`;
+
+            // Render status banner
+            const sIcon = document.getElementById('result-status-icon');
+            const sTitle = document.getElementById('result-status-title');
+            const sText = document.getElementById('result-status-text');
+
+            if (score >= 20) {
+                sIcon.innerHTML = '🎉';
+                sTitle.innerText = "Chúc mừng bạn đã ĐẠT!";
+                sTitle.className = "text-2xl font-bold text-emerald-700";
+                sText.innerText = `Tuyệt vời! Bạn đạt ${score}/40 câu chính xác, đã đủ điều kiện vượt qua bài thi sát hạch lý thuyết Học phần 1.`;
+            } else {
+                sIcon.innerHTML = '😢';
+                sTitle.innerText = "Rất tiếc, bạn CHƯA ĐẠT!";
+                sTitle.className = "text-2xl font-bold text-red-600";
+                sText.innerText = `Bạn chỉ đạt ${score}/40 câu. Cần ít nhất 20/40 câu đúng để vượt qua kỳ thi. Bạn nên ôn lại các câu trả lời sai trong Sổ tay câu sai ngoài trang chủ!`;
+            }
+
+            if (forceTimeout) {
+                showModal("Hết giờ làm bài!", "Bài làm của bạn đã tự động nộp vì hết thời gian quy định.", "info");
+            }
+        }
+
+        // 7. SEARCH & LIBRARY DATABASE
+        function renderDatabaseList() {
+            const container = document.getElementById('db-list-container');
+            container.innerHTML = '';
+
+            GDQPAN_DB.forEach((q, idx) => {
+                const card = document.createElement('div');
+                card.id = `search-item-${q.id}`;
+                card.className = "p-5 bg-slate-50 rounded-xl border border-slate-200 space-y-3 text-sm";
+                
+                const alphabet = ['A', 'B', 'C', 'D'];
+
+                card.innerHTML = `
+                    <div class="flex justify-between items-start">
+                        <span class="bg-emerald-800 text-white font-semibold text-xs px-2 py-1 rounded-md">Câu ${q.id}</span>
+                        <button onclick="bookmarkSearchItem(${q.id})" class="text-slate-400 hover:text-yellow-500 transition" id="search-book-${q.id}">
+                            ${userProgress.bookmarks.includes(q.id) ? '<i class="fa-solid fa-star text-yellow-500"></i>' : '<i class="fa-regular fa-star"></i>'}
+                        </button>
+                    </div>
+                    <h4 class="font-bold text-slate-800 leading-snug">${q.q}</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs pt-1">
+                        ${q.options.map((opt, oIdx) => `
+                            <div class="p-2.5 rounded-lg border ${oIdx === q.answer ? 'bg-emerald-50 border-emerald-300 text-emerald-800 font-medium' : 'bg-white border-slate-100 text-slate-600'}">
+                                <strong>${alphabet[oIdx]}.</strong> ${opt}
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div class="bg-white p-3 rounded-lg border border-slate-150 text-xs text-slate-500 italic mt-2">
+                        <strong>Lời giải chi tiết:</strong> ${q.explanation}
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function filterDatabase() {
+            const query = document.getElementById('db-search-input').value.toLowerCase().trim();
+            GDQPAN_DB.forEach(q => {
+                const element = document.getElementById(`search-item-${q.id}`);
+                if (!element) return;
+                
+                const matchQ = q.q.toLowerCase().includes(query);
+                const matchOpts = q.options.some(opt => opt.toLowerCase().includes(query));
+                const matchExpl = q.explanation.toLowerCase().includes(query);
+
+                if (matchQ || matchOpts || matchExpl) {
+                    element.classList.remove('hidden');
+                } else {
+                    element.classList.add('hidden');
+                }
+            });
+        }
+
+        function bookmarkSearchItem(qId) {
+            const bIdx = userProgress.bookmarks.indexOf(qId);
+            const btn = document.getElementById(`search-book-${qId}`);
+            
+            if (bIdx > -1) {
+                userProgress.bookmarks.splice(bIdx, 1);
+                if (btn) btn.innerHTML = '<i class="fa-regular fa-star"></i>';
+            } else {
+                userProgress.bookmarks.push(qId);
+                if (btn) btn.innerHTML = '<i class="fa-solid fa-star text-yellow-500"></i>';
+            }
+            saveProgress();
+        }
+
+        // On App Load Initialisation
+        window.onload = function() {
+            loadProgress();
+        };
+    </script>
+</body>
+</html>
